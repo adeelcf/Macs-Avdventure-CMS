@@ -1,0 +1,53 @@
+{
+  "kind": "collectionType",
+  "collectionName": "vendure_collections",
+  "info": {
+    "singularName": "vendure-collection",
+    "pluralName": "vendure-collections",
+    "displayName": "Vendure Collection"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "vendure_products": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::vendure-product.vendure-product",
+      "inversedBy": "collections"
+    },
+    "vendure_product_variants": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::vendure-product-variant.vendure-product-variant",
+      "inversedBy": "collections"
+    },
+    "vendureId": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "name": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "products": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::vendure-product.vendure-product",
+      "inversedBy": "vendure_collections"
+    },
+    "productVariants": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::vendure-product-variant.vendure-product-variant",
+      "inversedBy": "vendure_collections"
+    }
+  }
+}
